@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idris Cloth House | Ladies Suits & Fabric Work</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+</head>
+
+<body>
+  <!-- Notification -->
+  <div id="notification" class="notification">
+    <span id="notificationMessage"></span>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchTab('login')" id="loginTab">Login</div>
+        <div class="auth-tab" onclick="switchTab('signup')" id="signupTab">Sign Up</div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form active">
+        <h2>Welcome Back!</h2>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+        <button class="auth-btn" onclick="login()">Login</button>
+        <div id="loginError" class="error-message"></div>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signupForm" class="auth-form">
+        <h2>Create Account</h2>
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Enter your full name">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Choose a password">
+        </div>
+        <div class="input-group">
+          <label>Phone</label>
+          <input type="tel" id="signupPhone" placeholder="Enter your phone number">
+        </div>
+        <div class="input-group">
+          <label>Address</label>
+          <input type="text" id="signupAddress" placeholder="Enter your address">
+        </div>
+        <button class="auth-btn" onclick="signup()">Sign Up</button>
+        <div id="signupError" class="error-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="contact-info">
+      <span><i class="fas fa-phone-alt"></i> 0310-0013729</span>
+      <span><i class="fas fa-map-marker-alt"></i> 5A-2, LSG-2, Gulrez</span>
+    </div>
+    <div class="timing">
+      <i class="far fa-clock"></i> Open Daily: 11:00 AM - 10:00 PM
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <h1>Idris Cloth House</h1>
+      <span>Ladies Suits & Fabric Work</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Karhai Collection</a>
+      <a href="#">Ladies Suits</a>
+      <a href="#">Fabric Work</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="nav-icons">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <div class="cart-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <div id="userMenu" class="user-menu" style="display: none;">
+        <div class="user-name">
+          <i class="far fa-user"></i>
+          <span id="userDisplayName">User</span>
+        </div>
+        <div class="user-dropdown">
+          <a href="#" onclick="showProfile()"><i class="far fa-user"></i> My Profile</a>
+          <a href="#" onclick="showOrders()"><i class="fas fa-box"></i> My Orders</a>
+          <a href="#" onclick="showWishlist()"><i class="far fa-heart"></i> Wishlist</a>
+          <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      <i class="far fa-user" id="loginBtn" onclick="openModal()" style="display: block;"></i>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Denis Karhai House</h2>
+      <h3>Ladies Suits | Karhai | Fabric Work</h3>
+      <p>Premium quality ladies suits, expert karhai work, and finest fabric collection in Gulrez.</p>
+      <a href="#" class="btn">Visit Our Store</a>
+    </div>
+  </section>
+
+  <!-- Business Info Cards -->
+  <div class="business-info">
+    <div class="info-card">
+      <i class="fas fa-tshirt"></i>
+      <h3>Ladies Suits</h3>
+      <p>Premium Collection</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-palette"></i>
+      <h3>Karhai Work</h3>
+      <p>Expert Embroidery</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-cut"></i>
+      <h3>Fabric Work</h3>
+      <p>Finest Quality</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-store"></i>
+      <h3>Visit Us</h3>
+      <p>5A-2, LSG-2, Gulrez</p>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Complete solution for ladies suits with professional karhai and fabric work</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-tshirt"></i>
+        </div>
+        <h3>Ladies Suits</h3>
+        <p>Ready-made and stitched ladies suits in all sizes. Latest designs including lawn, chiffon, and cotton
+          collections.</p>
+        <span class="service-tag">Starting Rs. 2,499</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-palette"></i>
+        </div>
+        <h3>Karhai (Embroidery)</h3>
+        <p>Expert karhai work including Balochi, Sindhi, Multani karhai, and modern digital embroidery designs.</p>
+        <span class="service-tag">Custom Orders</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-cut"></i>
+        </div>
+        <h3>Fabric Work</h3>
+        <p>Wide range of fabrics: Lawn, Chiffon, Cotton, Silk, Linen, and more. Custom stitching services.</p>
+        <span class="service-tag">All Varieties</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured">
+    <h2 class="section-title">Premium Ladies Suits</h2>
+    <p class="section-subtitle">Latest collection with beautiful karhai work</p>
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src=".//images/zf50179-1.jpg" alt="Ladies Suit">
+          <span class="product-tag">Heavy Karhai</span>
+          <div class="product-wishlist" onclick="addToWishlist('product1')">
+            <i class="far fa-heart"></i>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Balochi Karhai Suit</h3>
+          <span class="product-category">Hand Embroidery</span>
+          <div class="product-price">
+            <span class="current-price">Rs. 6,499</span>
+            <span class="old-price">Rs. 8,999</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('product1', 'Balochi Karhai Suit', 6499)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="./images/Ladies-Pakistani-Suits-Pakistani-Suits-2-1-600x1067.jpeg.webp" alt="Ladies Suit">
+          <span class="product-tag">New Arrival</span>
+          <div class="product-wishlist" onclick="addToWishlist('product2')">
+            <i class="far fa-heart"></i>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Chiffon Formal Suit</h3>
+          <span class="product-category">with Multani Karhai</span>
+          <div class="product-price">
+            <span class="current-price">Rs. 8,499</span>
+            <span class="old-price">Rs. 11,999</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('product2', 'Chiffon Formal Suit', 8499)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="./images/images.jpg" alt="Ladies Suit">
+          <span class="product-tag">Daily Wear</span>
+          <div class="product-wishlist" onclick="addToWishlist('product3')">
+            <i class="far fa-heart"></i>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Cotton Shalwar Kameez</h3>
+          <span class="product-category">Light Karhai Work</span>
+          <div class="product-price">
+            <span class="current-price">Rs. 2,999</span>
+            <span class="old-price">Rs. 4,299</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('product3', 'Cotton Shalwar Kameez', 2999)">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="./images/ladies-designer-pakistani-suits.jpeg" alt="Ladies Suit">
+          <span class="product-tag">Exclusive</span>
+          <div class="product-wishlist" onclick="addToWishlist('product4')">
+            <i class="far fa-heart"></i>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Sindhi Karhai Suit</h3>
+          <span class="product-category">Traditional Design</span>
+          <div class="product-price">
+            <span class="current-price">Rs. 5,999</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('product4', 'Sindhi Karhai Suit', 5999)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Karhai Showcase -->
+  <section class="karhai-showcase">
+    <h2 class="section-title">Our Karhai Work</h2>
+    <p class="section-subtitle" style="color: #eee;">Expert embroidery and handwork by skilled artisans</p>
+    <div class="karhai-grid">
+      <div class="karhai-card">
+        <i class="fas fa-hand-sparkles"></i>
+        <h3>Balochi Karhai</h3>
+        <p>Traditional Balochi embroidery with intricate mirror work and colorful threads.</p>
+      </div>
+      <div class="karhai-card">
+        <i class="fas fa-feather-alt"></i>
+        <h3>Sindhi Karhai</h3>
+        <p>Famous Sindhi stitch with geometric patterns and vibrant colors.</p>
+      </div>
+      <div class="karhai-card">
+        <i class="fas fa-paint-brush"></i>
+        <h3>Multani Karhai</h3>
+        <p>Heavy embroidery work with traditional Multani patterns.</p>
+      </div>
+      <div class="karhai-card">
+        <i class="fas fa-star"></i>
+        <h3>Digital Karhai</h3>
+        <p>Modern machine embroidery with precise detailing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fabric Section -->
+  <section class="fabric-section">
+    <h2 class="section-title">Fabric Collection</h2>
+    <p class="section-subtitle">Finest quality fabrics for ladies suits</p>
+    <div class="fabric-grid">
+      <div class="fabric-item">
+        <img src="./images/zf50179-1.jpg" alt="Lawn Fabric">
+        <div class="fabric-info">
+          <h4>Premium Lawn</h4>
+          <p>From Rs. 850/meter</p>
+        </div>
+      </div>
+      <div class="fabric-item">
+        <img src="./images/Ladies-Pakistani-Suits-Pakistani-Suits-2-1-600x1067.jpeg.webp" alt="Chiffon Fabric">
+        <div class="fabric-info">
+          <h4>Chiffon</h4>
+          <p>From Rs. 1,200/meter</p>
+        </div>
+      </div>
+      <div class="fabric-item">
+        <img src="./images/images.jpg" alt="Cotton Fabric">
+        <div class="fabric-info">
+          <h4>Cotton</h4>
+          <p>From Rs. 600/meter</p>
+        </div>
+      </div>
+      <div class="fabric-item">
+        <img src="./images/ladies-designer-pakistani-suits.jpeg" alt="Silk Fabric">
+        <div class="fabric-info">
+          <h4>Silk</h4>
+          <p>From Rs. 1,800/meter</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <h2 class="section-title">Visit Our Store</h2>
+    <p class="section-subtitle">5A-2, LSG-2, Gulrez - Near Main Market</p>
+    <div class="map-container">
+      <div class="map-placeholder">
+        <i class="fas fa-map-marked-alt"></i>
+        <span><i class="fas fa-map-marker-alt"></i> 5A2 LS26</span>
+
+      </div>
+    </div>
+    <div style="margin-top: 30px;">
+      <a href="#" class="btn" style="background-color: var(--deep-green); color: white;">
+        <i class="fas fa-directions"></i> Get Directions
+      </a>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>Get Updates</h2>
+    <p>Subscribe to receive updates about new collections and special offers.</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletterEmail" placeholder="Enter your email address">
+      <button type="submit" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>Denis Karhai House</h3>
+        <p>Your trusted destination for premium ladies suits, expert karhai work, and finest quality fabrics in Gulrez.
+        </p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Karhai Gallery</a></li>
+          <li><a href="#">Fabric Collection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="#">Ladies Suits</a></li>
+          <li><a href="#">Karhai Work</a></li>
+          <li><a href="#">Fabric Work</a></li>
+          <li><a href="#">Custom Stitching</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Info</h3>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> 5A-2, LSG-2, Gulrez, Karachi</li>
+          <li><i class="fas fa-phone"></i> 0310-0013729</li>
+          <li><i class="fas fa-whatsapp"></i> 0310-0013729 (WhatsApp)</li>
+          <li><i class="far fa-clock"></i> 11:00 AM - 10:00 PM (Daily)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Denis Karhai House. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Files -->
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
